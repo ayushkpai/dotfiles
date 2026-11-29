@@ -41,32 +41,6 @@ fi
 printf '  ╰%s╯\n' "$bar"
 if (( to_src )); then cd ~/src; fi
 
-typeset -a scene
-scene=(
-  '           \  |  /'
-  '            \ | /'
-  '         ---( o )---'
-  '        ~~~~~~~~~~~~~'
-  '     ~~~   ~~~   ~~~'
-  '       __/      \__'
-  '    __/            \__'
-  '   ~~~~~~~~~~~~~~~~~~~~~'
-)
-height=${#scene}
-width=0
-for l in "${scene[@]}"; do if (( ${#l} > width )); then width=${#l}; fi; done
-rows=${LINES:-$(tput lines)}
-cols=${COLUMNS:-$(tput cols)}
-if (( rows > height && cols > width )); then
-  r=$(( rows - height + 1 ))
-  c=$(( cols - width + 1 ))
-  printf '\033[s\033[2m'
-  for ((k=1; k<=height; k++)); do
-    printf '\033[%d;%dH%s' $(( r + k - 1 )) "$c" "${scene[k]}"
-  done
-  printf '\033[0m\033[u'
-fi
-
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 
